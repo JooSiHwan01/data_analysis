@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>카테고리별 매출 비율</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <canvas id="chart" style="max-width: 500px"></canvas>
+  <script>
+    async function draw() {
+      const d = await (await fetch("/api/sales/by/category")).json();
+      new Chart(document.getElementById("chart"), {
+        type: "pie",
+        data: {
+          labels: d.labels,
+          datasets: [{ data: d.values }]
+        }
+      });
+    }
+    draw();
+  </script>
+</body>
+</html>
